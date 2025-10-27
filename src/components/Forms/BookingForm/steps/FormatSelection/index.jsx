@@ -1,5 +1,11 @@
+import RadioGroup from "/components/FormComponents/RadioGroup";
+
 const FormatSelection = () => {
-  return <div></div>;
+  return (
+    <div>
+      <RadioGroup name="format" options={["video", "audio"]} />
+    </div>
+  );
 };
 
 export default FormatSelection;
