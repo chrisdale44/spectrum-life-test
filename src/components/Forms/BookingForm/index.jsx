@@ -5,6 +5,7 @@ import { bookingFormSchema, initialBookingFormData } from "./schema";
 import UserInfo from "./steps/UserInfo";
 import FormatSelection from "./steps/FormatSelection";
 import SubmitConfirmation from "./steps/SubmitConfirmation";
+import FormStepper from "/components/FormComponents/FormStepper";
 import { useAtom } from "jotai";
 import { persistentFormDataAtom } from "/store/persistentFormDataAtom";
 
@@ -12,13 +13,7 @@ const BookingForm = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useAtom(persistentFormDataAtom);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    watch,
-    reset,
-  } = useForm({
+  const { handleSubmit, watch, reset } = useForm({
     resolver: zodResolver(bookingFormSchema),
     mode: "onTouched",
   });
@@ -46,13 +41,7 @@ const BookingForm = () => {
 
   return formSubmitted ? (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <FormStepper
-        errors={errors}
-        steps={[
-          <UserInfo register={register} errors={errors} />,
-          <FormatSelection register={register} errors={errors} />,
-        ]}
-      />
+      <FormStepper steps={[<UserInfo />, <FormatSelection />]} />
     </form>
   ) : (
     <SubmitConfirmation />

@@ -1,8 +1,12 @@
 import { useState } from "react";
 import ProgressBar from "./ProgressBar";
 import FooterButtons from "./FooterButtons";
+import { useFormContext } from "react-hook-form";
 
-const FormStepper = ({ steps, errors }) => {
+const FormStepper = ({ steps }) => {
+  const {
+    formState: { errors },
+  } = useFormContext();
   const [currentStep, setCurrentStep] = useState(0);
   const hasErrors = Object.keys(errors).length > 0;
   const isLastStep = currentStep === steps.length - 1;
