@@ -1,6 +1,6 @@
 import Button from "@/components/Button";
 
-const FooterButtons = ({
+const NavigationButtons = ({
   currentStep,
   stepsLength,
   handleNext,
@@ -28,4 +28,4 @@ const FooterButtons = ({
   );
 };
 
-export default FooterButtons;
+export default NavigationButtons;

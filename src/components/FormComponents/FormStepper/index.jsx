@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ProgressBar from "./ProgressBar";
-import FooterButtons from "./FooterButtons";
+import Navigation from "./NavigationButtons";
 import { useFormContext } from "react-hook-form";
 
 const FormStepper = ({ steps }) => {
@@ -31,7 +31,7 @@ const FormStepper = ({ steps }) => {
           </div>
         ))}
       </div>
-      <FooterButtons
+      <Navigation
         currentStep={currentStep}
         stepsLength={steps.length}
         handleNext={handleNext}
