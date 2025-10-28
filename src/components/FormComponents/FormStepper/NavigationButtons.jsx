@@ -20,7 +20,7 @@ const NavigationButtons = ({
       />
       <Button
         type={isLastStep ? "submit" : "button"}
-        onClick={() => (!isLastStep ? handleNext() : console.log("submit"))}
+        onClick={(e) => (!isLastStep ? handleNext(e) : console.log("submit"))}
         value="Continue"
         className="grow md:grow-0"
       />

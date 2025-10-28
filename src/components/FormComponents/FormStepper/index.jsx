@@ -7,7 +7,8 @@ const FormStepper = ({ steps }) => {
   const { trigger } = useFormContext();
   const [currentStep, setCurrentStep] = useState(0);
 
-  const handleNext = async () => {
+  const handleNext = async (e) => {
+    e.preventDefault();
     const isValid = await trigger(steps[currentStep].fields);
     if (!isValid) return;
     setCurrentStep((prev) => (prev += 1));
