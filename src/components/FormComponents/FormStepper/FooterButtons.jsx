@@ -1,16 +1,29 @@
-const FooterButtons = ({ isLastStep, handleNext, handlePrev, hasErrors }) => {
+import Button from "@/components/Button";
+
+const FooterButtons = ({
+  currentStep,
+  stepsLength,
+  handleNext,
+  handlePrev,
+}) => {
+  const isLastStep = currentStep === stepsLength - 1;
+
   return (
-    <div>
-      <button type="button" onClick={handlePrev}>
-        Previous
-      </button>
-      <button
+    <div className="mt-8 flex w-full justify-center md:justify-end gap-4">
+      <Button
+        secondary={true}
+        type="button"
+        onClick={handlePrev}
+        value="Previous"
+        disabled={currentStep === 0}
+        className="grow md:grow-0"
+      />
+      <Button
         type={isLastStep ? "submit" : "button"}
-        onClick={() => (!isLastStep ? handleNext() : null)}
-        disabled={hasErrors}
-      >
-        Continue
-      </button>
+        onClick={() => (!isLastStep ? handleNext() : console.log("submit"))}
+        value="Continue"
+        className="grow md:grow-0"
+      />
     </div>
   );
 };

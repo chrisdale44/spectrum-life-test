@@ -4,39 +4,38 @@ import FooterButtons from "./FooterButtons";
 import { useFormContext } from "react-hook-form";
 
 const FormStepper = ({ steps }) => {
-  const {
-    formState: { errors },
-  } = useFormContext();
+  const { trigger } = useFormContext();
   const [currentStep, setCurrentStep] = useState(0);
-  const hasErrors = Object.keys(errors).length > 0;
-  const isLastStep = currentStep === steps.length - 1;
 
-  const handleNext = () => {
-    setCurrentStep((prev) => prev++);
+  const handleNext = async () => {
+    const isValid = await trigger(steps[currentStep].fields);
+    if (!isValid) return;
+    setCurrentStep((prev) => (prev += 1));
   };
 
   const handlePrev = () => {
-    setCurrentStep((prev) => prev--);
+    if (currentStep === 0) return;
+    setCurrentStep((prev) => (prev -= 1));
   };
 
   return (
-    <div>
+    <div className="overflow-hidden">
       <ProgressBar currentStep={currentStep} stepsLength={steps.length} />
       <div
         className="flex transition-transform duration-500 ease-in-out"
         style={{ transform: `translateX(-${currentStep * 100}%)` }}
       >
         {steps.map((step, index) => (
-          <div key={index} className="shrink-0 w-full overflow-hidden">
-            {step}
+          <div key={index} className="shrink-0 w-full h-full">
+            {step.content}
           </div>
         ))}
       </div>
       <FooterButtons
-        isLastStep={isLastStep}
+        currentStep={currentStep}
+        stepsLength={steps.length}
         handleNext={handleNext}
         handlePrev={handlePrev}
-        hasErrors={hasErrors}
       />
     </div>
   );

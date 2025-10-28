@@ -3,5 +3,9 @@ import { initialBookingFormData } from "../components/Forms/BookingForm/schema";
 
 export const persistentFormDataAtom = atomWithStorage(
   "app-form-data",
-  initialBookingFormData
+  initialBookingFormData,
+  undefined,
+  {
+    getOnInit: true,
+  }
 );

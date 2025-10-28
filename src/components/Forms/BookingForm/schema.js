@@ -12,12 +12,12 @@ const telephoneSchema = z
   .min(10, "Phone number must be at least 10 digits")
   .refine(
     (phone) => /^[+]?[(]?[\d\s\-.()]{10,15}$/.test(phone),
-    "Please enter a valid phone number"
+    "Invalid phone number"
   );
 
 export const bookingFormSchema = z.object({
-  gpName: z.string(),
+  gpName: z.string().min(1, { message: "Invalid GP Name" }),
   email: z.email(),
   telephone: telephoneSchema,
-  format: z.literal(["video", "audio"]),
+  format: z.literal(["video", "audio"], { message: "Please select a format" }),
 });
