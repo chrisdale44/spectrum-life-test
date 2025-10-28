@@ -8,8 +8,13 @@ const RadioGroup = ({ name, options }) => {
 
   return (
     <div>
-      {options.map((option) => (
-        <input type="radio" value={option} {...register(option)} />
+      {options.map((option, i) => (
+        <input
+          key={`${option}-${i}`}
+          type="radio"
+          value={option}
+          {...register(option)}
+        />
       ))}
       {errors[name] ? <p>{errors}</p> : null}
     </div>
