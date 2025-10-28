@@ -1,4 +1,4 @@
-import RadioButtonGroup from "@/components/FormComponents/RadioButtonGroup";
+import RadioButtonGroup from "@/components/ui/RadioButtonGroup";
 
 const FormatSelection = () => {
   return (

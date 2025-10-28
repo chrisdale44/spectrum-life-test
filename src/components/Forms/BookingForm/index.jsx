@@ -7,7 +7,7 @@ import { bookingFormSchema, initialBookingFormData } from "./schema";
 import UserInfo from "./steps/UserInfo";
 import FormatSelection from "./steps/FormatSelection";
 import SubmitConfirmation from "./steps/SubmitConfirmation";
-import FormStepper from "@/components/FormComponents/FormStepper";
+import FormStepper from "@/components/ui/FormStepper";
 
 const BookingForm = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);

@@ -1,5 +1,5 @@
 import CheckMark from "@/components/icons/CheckMark";
-import Button from "@/components/Button";
+import Button from "@/components/ui/Button";
 
 const SubmitConfirmation = () => {
   const handleReturn = () => {

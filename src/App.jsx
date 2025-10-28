@@ -1,6 +1,6 @@
 import "./App.css";
 import BookingForm from "@/components/forms/BookingForm";
-import Footer from "@/components/Footer";
+import Footer from "@/components/ui/Footer";
 
 function App() {
   return (
