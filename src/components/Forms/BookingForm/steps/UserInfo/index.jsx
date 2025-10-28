@@ -1,4 +1,4 @@
-import TextInput from "/components/FormComponents/TextInput";
+import TextInput from "@/components/FormComponents/TextInput";
 
 const UserInfo = () => {
   return (

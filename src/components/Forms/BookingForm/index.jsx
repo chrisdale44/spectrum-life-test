@@ -5,9 +5,9 @@ import { bookingFormSchema, initialBookingFormData } from "./schema";
 import UserInfo from "./steps/UserInfo";
 import FormatSelection from "./steps/FormatSelection";
 import SubmitConfirmation from "./steps/SubmitConfirmation";
-import FormStepper from "/components/FormComponents/FormStepper";
+import FormStepper from "@/components/FormComponents/FormStepper";
 import { useAtom } from "jotai";
-import { persistentFormDataAtom } from "/store/persistentFormDataAtom";
+import { persistentFormDataAtom } from "@/store/persistentAtoms";
 
 const BookingForm = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -21,12 +21,12 @@ const BookingForm = () => {
   const watchedFields = watch();
 
   useEffect(() => {
-    reset(formData);
-  }, []);
-
-  useEffect(() => {
     setFormData(watchedFields);
   }, [watchedFields, setFormData]);
+
+  useEffect(() => {
+    reset(formData);
+  }, []);
 
   const onSubmit = (data) => {
     console.log("Form submitted: ", data);
