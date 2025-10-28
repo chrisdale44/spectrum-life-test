@@ -2,7 +2,7 @@ import RadioButtonGroup from "@/components/ui/RadioButtonGroup";
 
 const FormatSelection = () => {
   return (
-    <div>
+    <div data-testid="format-selection-step">
       <h2 className="font-bold text-xl my-8">
         Select your preffered appointment format
       </h2>

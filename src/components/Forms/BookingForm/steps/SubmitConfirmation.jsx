@@ -7,7 +7,7 @@ const SubmitConfirmation = () => {
   };
 
   return (
-    <div className="text-center ">
+    <div className="text-center" data-testid="submit-confirmation-step">
       <div className="bg-[#05B67C] rounded-[50%] text-white h-[120px] w-[120px] flex justify-center items-center my-0 mx-auto">
         <CheckMark className="size-16" />
       </div>

@@ -1,6 +1,9 @@
 const ProgressBar = ({ currentStep, stepsLength }) => {
   return (
-    <div className="bg-[#ccc] h-1.5 w-full rounded-sm relative overflow-hidden">
+    <div
+      className="bg-[#ccc] h-1.5 w-full rounded-sm relative overflow-hidden"
+      data-testid="progress-bar"
+    >
       <div
         className="bg-[#604BFF] h-full "
         style={{

@@ -17,6 +17,7 @@ const RadioButtonGroup = ({ name, options }) => {
           className={`p-4 rounded-xl cursor-pointer block my-4 border-2 bg-white ${
             selectedValue === value ? "border-[#604BFF]" : "border-gray-300"
           } ${error ? "border-red-500" : ""}`}
+          data-testid={`radio-option-${value}`}
         >
           <input
             key={`${value}-${i}`}

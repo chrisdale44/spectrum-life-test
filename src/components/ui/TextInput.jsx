@@ -19,6 +19,7 @@ const TextInput = ({ name, label }) => {
         className="w-full px-4 py-2 text-lg bg-transparent outline-none"
         type="text"
         {...register(name)}
+        data-testid={`${name}-input`}
       />
       {errors[name]?.message ? (
         <p className="text-[#e11c1c] text-md px-4 py-2">

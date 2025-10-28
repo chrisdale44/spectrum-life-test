@@ -17,12 +17,14 @@ const NavigationButtons = ({
         value="Previous"
         disabled={currentStep === 0}
         className="grow md:grow-0"
+        data-testid="previous-button"
       />
       <Button
         type={isLastStep ? "submit" : "button"}
         onClick={(e) => (!isLastStep ? handleNext(e) : console.log("submit"))}
         value="Continue"
         className="grow md:grow-0"
+        data-testid="next-button"
       />
     </div>
   );

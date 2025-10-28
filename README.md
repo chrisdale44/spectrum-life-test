@@ -1,5 +1,23 @@
-# Spectrum Life Coding Test
+# Spectrum.life Coding Test
 
-`npm run dev`
+## 🚀 Quick Start
 
-http://localhost:5173
+```bash
+# Install dependencies
+npm install
+
+# Install Playwright browsers
+npx playwright install
+
+# Start development server
+npm run dev
+
+# Run all tests
+npm run test
+
+# Or directly with Playwright
+npx playwright test
+
+# Run tests with UI mode
+npx playwright test --ui
+```

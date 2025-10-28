@@ -41,7 +41,7 @@ const BookingForm = () => {
   };
 
   return (
-    <div className="max-w-120 mx-6 my-6">
+    <div className="max-w-120 mx-6 my-6" data-testid="booking-form">
       {formSubmitted ? (
         <SubmitConfirmation />
       ) : (
