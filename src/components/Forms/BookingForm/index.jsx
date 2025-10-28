@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { bookingFormSchema, initialBookingFormData } from "./schema";
 import UserInfo from "./steps/UserInfo";
@@ -13,12 +13,13 @@ const BookingForm = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useAtom(persistentFormDataAtom);
 
-  const { handleSubmit, watch, reset } = useForm({
+  const methods = useForm({
     resolver: zodResolver(bookingFormSchema),
     mode: "onTouched",
   });
+  const { handleSubmit, control, reset } = methods;
 
-  const watchedFields = watch();
+  const watchedFields = useWatch({ control });
 
   useEffect(() => {
     setFormData(watchedFields);
@@ -40,11 +41,13 @@ const BookingForm = () => {
   };
 
   return formSubmitted ? (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <FormStepper steps={[<UserInfo />, <FormatSelection />]} />
-    </form>
-  ) : (
     <SubmitConfirmation />
+  ) : (
+    <FormProvider {...methods}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <FormStepper steps={[<UserInfo />, <FormatSelection />]} />
+      </form>
+    </FormProvider>
   );
 };
 
