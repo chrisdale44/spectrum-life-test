@@ -1,10 +1,14 @@
 import "./App.css";
 import BookingForm from "@/components/forms/BookingForm";
+import Footer from "@/components/Footer";
 
 function App() {
   return (
     <>
-      <BookingForm />
+      <div className="flex justify-center items-center">
+        <BookingForm />
+      </div>
+      <Footer />
     </>
   );
 }
